@@ -2,6 +2,37 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import localFont from "next/font/local";
+
+const linksans = localFont({
+  src: [
+    {
+      path: "./fonts/LinkSans-LinkSansVF.woff2",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+});
+
+const poppins = localFont({
+  src: [
+    {
+      path: "./fonts/Poppins-ExtraBold.ttf",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+});
+
+const Anybody = localFont({
+  src: [
+    {
+      path: "./fonts/Anybody-VariableFont_wdthwght.woff2",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+});
 
 export default function Home() {
   const router = useRouter();
@@ -12,43 +43,116 @@ export default function Home() {
   };
   return (
     <main>
-      <section className="bg-#254f1a min-h-screen grid grid-cols-2 mt-24">
-        <div className="flex justify-center flex-col ml-[10vw] gap-3">
-          <p className="text-yellow-300 font-bold text-8xl">
+      <section
+        className={`home-hero bg-[#d2e823] grid font-bold ${poppins.className}`}
+      >
+        <div className="hero-copy flex justify-center flex-col">
+          <p className="hero-title text-[#254F1A]">
             A link in bio built for you.
           </p>
-          <p className="text-amber-300 text-xl my-4">
+          <p className={`hero-description text-[#254F1A] text-lg ${linksans.className}`}>
             Join 70M+ people using Linktree for their link in bio. One link to
             help you share everything you create, curate and sell from your
             Instagram, TikTok, Twitter, YouTube and other social media profiles.
           </p>
-          <div className="input flex gap-2">
+          <div className="hero-actions">
             <input
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              className="px-2 py-2 border-2 border-white text-white focus:outline-green-800 rounded-md"
+              id="username-header"
               type="text"
-              placeholder="Enter your Handle"
+              aria-label="Claim your Linktree username"
+              placeholder="linktr.ee/yourname"
+              required
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              autoComplete="off"
+              inputMode="text"
+              enterKeyHint="go"
+              className="max-h-16 rounded-xl border-none bg-white p-4 "
             />
             <button
               onClick={() => createTree()}
-              className="bg-pink-500 rounded-full px-4 py-4 font-semibold"
+              className="bg-[#254F1A] text-lg rounded-full px-6 py-4 cursor-pointer text-slate-50 hover:-translate-y-px"
             >
-              Claim your Bittree
+              Get started for free
             </button>
           </div>
         </div>
-        <div className="flex items-center justify-center flex-col mr-[10vw]">
+        <div className="hero-art flex items-center justify-center flex-col gap-7">
           <Image
-            src="/home.png"
+            className="hero-art-image rounded-4xl"
+            src="/home.svg"
             alt="homepage image"
             loading="eager"
-            width={500}
-            height={500}
+            width={600}
+            height={300}
+          />
+          <Image
+            className="hero-art-image rounded-4xl"
+            src="/home2.svg"
+            alt="homepage image"
+            loading="eager"
+            width={600}
+            height={300}
           />
         </div>
       </section>
-      <section className="bg-red-700 min-h-100vh"></section>
+      <section className={`feature-section feature-blue bg-[#2665D6] grid ${Anybody.className}`}>
+        <div className="feature-spacer" aria-hidden="true"></div>
+        <div className="feature-content flex flex-col">
+          <p className="feature-title text-[#d2e823] font-bold">
+            Create and customize your Linktree in minutes
+          </p>
+          <p className="feature-description text-white text-xl my-4">
+            Connect all your content across social media, websites, stores and
+            more in one link in bio. Customize every detail or let Linktree
+            automatically enhance it to match your brand and drive more clicks.
+          </p>
+          <button
+            onClick={() => createTree()}
+            className="feature-button bg-[#d2e823] text-lg rounded-full px-6 py-4 cursor-pointer font-semibold text-black hover:-translate-y-px"
+          >
+            Get started for free
+          </button>
+        </div>
+      </section>
+      <section className="feature-section feature-burgundy bg-[#780016] grid">
+        <div className="feature-content flex justify-center flex-col">
+          <p className="feature-title text-[#e9c0e9] font-bold">
+            Share your Linktree anywhere you like!
+          </p>
+          <p className="feature-description text-white text-xl my-4">
+            Add your unique Linktree URL to all the platforms and places you
+            find your audience. Then use your QR code to drive your offline
+            traffic back to your link in bio.
+          </p>
+          <button
+            onClick={() => createTree()}
+            className="feature-button bg-[#e9c0e9] text-lg rounded-full px-6 py-4 cursor-pointer font-semibold text-black hover:-translate-y-px"
+          >
+            Get started for free
+          </button>
+        </div>
+      </section>
+      <section className="feature-section feature-green bg-[#e8efd6] grid">
+        <div className="feature-spacer" aria-hidden="true"></div>
+        <div className="feature-content flex justify-center flex-col">
+          <p className="feature-title text-black font-bold">
+            Analyze your audience and keep them engaged
+          </p>
+          <p className="feature-description text-black text-xl my-4 font-bold">
+            Track your engagement over time, monitor revenue and learn what’s
+            converting your audience. Make informed updates on the fly to keep
+            them coming back.
+          </p>
+          <button
+            onClick={() => createTree()}
+            className="feature-button bg-[#e9c0e9] text-lg rounded-full px-6 py-4 cursor-pointer font-semibold text-black hover:-translate-y-px"
+          >
+            Get started for free
+          </button>
+        </div>
+      </section>
     </main>
   );
 }

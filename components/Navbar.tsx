@@ -9,12 +9,11 @@ const Navbar = () => {
   return (
     <>
       {showNavbar && (
-        <nav className="fixed left-1/2 top-10 z-50 flex w-[calc(100%-5rem)] max-w-7xl -translate-x-1/2 items-center justify-between gap-3 rounded-full bg-white/95 px-4 py-3 shadow-[0_8px_32px_rgba(20,30,10,0.12)] backdrop-blur-md sm:top-6 sm:px-6">
-          <div className="logo flex min-w-0 items-center gap-4 lg:gap-12">
+        <nav className="site-nav fixed left-1/2 z-50 flex w-[90vw] h-23 mt-12 -translate-x-1/2 items-center justify-between gap-3 rounded-full bg-white/95 pl-8 pr-3 py-3 shadow-[0_8px_32px_rgba(20,30,10,0.12)] backdrop-blur-md">
+          <div className="logo site-nav-logo flex min-w-0 items-center gap-4 lg:gap-12">
             <Link href={"/"}>
-              <svg
-                className="h-5 w-auto sm:h-5"
-                viewBox="0 0 1179 248"
+              <svg 
+                viewBox="0 0 1198 248"
                 aria-label="Linktree"
                 xmlns="http://www.w3.org/2000/svg"
               >
@@ -22,31 +21,31 @@ const Navbar = () => {
               </svg>
             </Link>
 
-            <ul className="hidden items-center gap-7 whitespace-nowrap text-sm text-black lg:flex">
-              <li className="hover:text-slate-500">
-                <Link href="/">Templates</Link>
+            <ul className="site-nav-links items-center gap-5 whitespace-nowrap text-lg text-black lg:flex">
+              <li className= " flex justify-center p-3 ml-5 hover:bg-slate-200 w-23 rounded-xl">
+                <Link href="/">Solutions</Link>
               </li>
-              <li className="hover:text-slate-500">
-                <Link href="/">Marketplace</Link>
+              <li className=" flex justify-center p-3 hover:bg-slate-200 w-22 rounded-xl">
+                <Link href="/">Features</Link>
               </li>
-              <li className="hover:text-slate-500">
-                <Link href="/">Discover</Link>
+              <li className=" flex justify-center p-3 hover:bg-slate-200 w-28 rounded-xl">
+                <Link href="/">Integrations</Link>
               </li>
-              <li className="hover:text-slate-500">
+              <li className=" flex justify-center p-3 hover:bg-gray-200 w-25 rounded-xl">
+                <Link href="/">Resources</Link>
+              </li>
+              <li className=" flex justify-center p-3 hover:bg-slate-200 w-19 rounded-xl">
                 <Link href="/">Pricing</Link>
-              </li>
-              <li className="hover:text-slate-500">
-                <Link href="/">Learn</Link>
               </li>
             </ul>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <button className="login rounded-full bg-gray-200 text-black px-3 py-2 text-xs font-bold sm:px-5 sm:py-3 sm:text-sm hover:bg-gray-300">
-              Log in
+          <div className="site-nav-actions flex shrink-0 items-center gap-2 sm:gap-3">
+            <button className=" rounded-full text-lg hover:bg-gray-200 text-black px-3 py-2 font-400 cursor-pointer sm:px-5 sm:py-3">
+            Log in
             </button>
-            <button className="signup rounded-full bg-gray-900 px-3 py-2 text-xs font-bold text-white sm:px-5 sm:py-3 sm:text-sm">
-              Sign up free
+            <button className="rounded-full w-35 h-15 bg-gray-900 px-3 py-2 text-m font-bold cursor-pointer text-white sm:px-5 sm:py-3 hover:bg-gray-800">
+              <Link href="/signup">Sign up free</Link>
             </button>
           </div>
         </nav>
