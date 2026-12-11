@@ -22,16 +22,16 @@ const Navbar = () => {
             </Link>
 
             <ul className="site-nav-links items-center gap-5 whitespace-nowrap text-lg text-black lg:flex">
-              <li className= " flex justify-center p-3 ml-5 hover:bg-slate-200 w-23 rounded-xl">
+              <li className= " flex justify-center p-3 ml-5 hover:bg-slate-200 w-25 rounded-xl">
                 <Link href="/">Solutions</Link>
               </li>
-              <li className=" flex justify-center p-3 hover:bg-slate-200 w-22 rounded-xl">
+              <li className=" flex justify-center p-3 hover:bg-slate-200 w-24 rounded-xl">
                 <Link href="/">Features</Link>
               </li>
-              <li className=" flex justify-center p-3 hover:bg-slate-200 w-28 rounded-xl">
+              <li className=" flex justify-center p-3 hover:bg-slate-200 w-32 rounded-xl">
                 <Link href="/">Integrations</Link>
               </li>
-              <li className=" flex justify-center p-3 hover:bg-gray-200 w-25 rounded-xl">
+              <li className=" flex justify-center p-3 hover:bg-gray-200 w-27 rounded-xl">
                 <Link href="/">Resources</Link>
               </li>
               <li className=" flex justify-center p-3 hover:bg-slate-200 w-19 rounded-xl">
