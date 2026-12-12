@@ -98,7 +98,16 @@ export default function Home() {
         </div>
       </section>
       <section className={`feature-section feature-blue bg-[#2665D6] grid ${Anybody.className}`}>
-        <div className="feature-spacer" aria-hidden="true"></div>
+          <div className="hero-art flex items-center justify-centre flex-col -mt-32 gap-7">
+          <Image
+            className="hero-art-image rounded-4xl"
+            src="/home3.avif"
+            alt="homepage image"
+            loading="eager"
+            width={600}
+            height={300}
+          />
+          </div>
         <div className="feature-content flex flex-col">
           <p className="feature-title text-[#d2e823] font-bold">
             Create and customize your Linktree in minutes
@@ -133,9 +142,28 @@ export default function Home() {
             Get started for free
           </button>
         </div>
+        <div className="hero-art flex items-center justify-centre flex-col gap-7">
+          <Image
+            className="hero-art-image rounded-4xl"
+            src="/home4.png"
+            alt="homepage image"
+            loading="eager"
+            width={600}
+            height={300}
+          />
+          </div>
       </section>
       <section className="feature-section feature-green bg-[#e8efd6] grid">
-        <div className="feature-spacer" aria-hidden="true"></div>
+        <div className="hero-art flex items-center justify-centre flex-col gap-7">
+          <Image
+            className="hero-art-image rounded-4xl"
+            src="/home5.avif"
+            alt="homepage image"
+            loading="eager"
+            width={600}
+            height={300}
+          />
+          </div>
         <div className="feature-content flex justify-center flex-col">
           <p className="feature-title text-black font-bold">
             Analyze your audience and keep them engaged
