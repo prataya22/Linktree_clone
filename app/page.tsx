@@ -50,7 +50,9 @@ export default function Home() {
           <p className="hero-title text-[#254F1A]">
             A link in bio built for you.
           </p>
-          <p className={`hero-description text-[#254F1A] text-lg ${linksans.className}`}>
+          <p
+            className={`hero-description text-[#254F1A] text-lg ${linksans.className}`}
+          >
             Join 70M+ people using Linktree for their link in bio. One link to
             help you share everything you create, curate and sell from your
             Instagram, TikTok, Twitter, YouTube and other social media profiles.
@@ -97,8 +99,10 @@ export default function Home() {
           />
         </div>
       </section>
-      <section className={`feature-section feature-blue bg-[#2665D6] grid ${Anybody.className}`}>
-          <div className="hero-art flex items-center justify-centre flex-col -mt-32 gap-7">
+      <section
+        className={`feature-section feature-blue bg-[#2665D6] grid ${Anybody.className}`}
+      >
+        <div className="hero-art flex items-center justify-centre flex-col -mt-32 gap-7">
           <Image
             className="hero-art-image rounded-4xl"
             src="/home3.avif"
@@ -107,7 +111,7 @@ export default function Home() {
             width={600}
             height={300}
           />
-          </div>
+        </div>
         <div className="feature-content flex flex-col">
           <p className="feature-title text-[#d2e823] font-bold">
             Create and customize your Linktree in minutes
@@ -151,7 +155,7 @@ export default function Home() {
             width={600}
             height={300}
           />
-          </div>
+        </div>
       </section>
       <section className="feature-section feature-green bg-[#e8efd6] grid">
         <div className="hero-art flex items-center justify-centre flex-col gap-7">
@@ -163,7 +167,7 @@ export default function Home() {
             width={600}
             height={300}
           />
-          </div>
+        </div>
         <div className="feature-content flex justify-center flex-col">
           <p className="feature-title text-black font-bold">
             Analyze your audience and keep them engaged
@@ -180,6 +184,12 @@ export default function Home() {
             Get started for free
           </button>
         </div>
+      </section>
+      <section className="w-full min-h-screen bg-white px-6 mt-30 overflow-hidden">
+        <h1 className="text-center text-4xl md:text-6xl font-extrabold text-gray-800 leading-tight">
+          The only link in bio trusted by 70M+
+          <span className="block text-blue-500">musicians</span>
+        </h1>
       </section>
     </main>
   );
