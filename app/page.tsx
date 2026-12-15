@@ -190,6 +190,124 @@ export default function Home() {
           The only link in bio trusted by 70M+
           <span className="block text-blue-500">musicians</span>
         </h1>
+        <div className="w-full overflow-hidden mt-10">
+          <div className="flex w-max animate-scroll items-center gap-4">
+            {/* First set */}
+            <Image
+              className="rounded-4xl"
+              src="/comedycentral.avif"
+              alt="Comedy Central"
+              loading="eager"
+              width={300}
+              height={300}
+            />
+            <Image
+              className="rounded-4xl"
+              src="/funkynutmeg.avif"
+              alt="Funky Nutmeg"
+              loading="eager"
+              width={300}
+              height={300}
+            />
+            <Image
+              className="rounded-4xl"
+              src="/hbo.avif"
+              alt="HBO"
+              loading="eager"
+              width={300}
+              height={300}
+            />
+            <Image
+              className="rounded-4xl"
+              src="/laclippers.avif"
+              alt="LA Clippers"
+              loading="eager"
+              width={300}
+              height={300}
+            />
+            <Image
+              className="rounded-4xl"
+              src="/pharrell.avif"
+              alt="Pharrell"
+              loading="eager"
+              width={300}
+              height={300}
+            />
+            <Image
+              className="rounded-4xl"
+              src="/selenagomez.avif"
+              alt="Selena Gomez"
+              loading="eager"
+              width={300}
+              height={300}
+            />
+            <Image
+              className="rounded-4xl"
+              src="/tonyhawk.avif"
+              alt="Tony Hawk"
+              loading="eager"
+              width={300}
+              height={300}
+            />
+
+            {/* Duplicate set */}
+            <Image
+              className="rounded-4xl"
+              src="/comedycentral.avif"
+              alt="Comedy Central"
+              loading="eager"
+              width={300}
+              height={300}
+            />
+            <Image
+              className="rounded-4xl"
+              src="/funkynutmeg.avif"
+              alt="Funky Nutmeg"
+              loading="eager"
+              width={300}
+              height={300}
+            />
+            <Image
+              className="rounded-4xl"
+              src="/hbo.avif"
+              alt="HBO"
+              loading="eager"
+              width={300}
+              height={300}
+            />
+            <Image
+              src="/laclippers.avif"
+              alt="LA Clippers"
+              loading="eager"
+              width={300}
+              height={300}
+            />
+            <Image
+              className="rounded-4xl"
+              src="/pharrell.avif"
+              alt="Pharrell"
+              loading="eager"
+              width={300}
+              height={300}
+            />
+            <Image
+              className="rounded-4xl"
+              src="/selenagomez.avif"
+              alt="Selena Gomez"
+              loading="eager"
+              width={300}
+              height={300}
+            />
+            <Image
+              className="rounded-4xl"
+              src="/tonyhawk.avif"
+              alt="Tony Hawk"
+              loading="eager"
+              width={300}
+              height={300}
+            />
+          </div>
+        </div>
       </section>
     </main>
   );
