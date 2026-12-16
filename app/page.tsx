@@ -185,7 +185,7 @@ export default function Home() {
           </button>
         </div>
       </section>
-      <section className="w-full min-h-screen bg-white px-6 mt-30 overflow-hidden">
+      <section className="w-full min-h-screen bg-[#f3f3f1] px-6 mt-30 overflow-hidden">
         <h1 className="text-center text-4xl md:text-6xl font-extrabold text-gray-800 leading-tight">
           The only link in bio trusted by 70M+
           <span className="block text-blue-500">musicians</span>
@@ -306,6 +306,56 @@ export default function Home() {
               width={300}
               height={300}
             />
+          </div>
+        </div>
+        <div className="hero-art grid grid-cols-1 mt-25 lg:grid-cols-2 gap-4 m-10">
+          {/* Left Column */}
+          <div className="flex flex-col gap-5">
+            {/* Pink Card */}
+            <div className="bg-[#e9c0e9] rounded-4xl overflow-hidden flex flex-col gap-20 p-5">
+              <Image
+                className="hero-art-image w-full h-auto mx-auto"
+                src="/all-your-things-1.avif"
+                alt="Content sharing preview"
+                loading="eager"
+                width={600}
+                height={600}
+              />
+
+              <p className="text-3xl font-bold px-7 pb-8">
+                Share every type of <br></br>content in limitless ways
+              </p>
+            </div>
+
+            {/* Lime Card */}
+            <div className="bg-[#d2e823] rounded-4xl overflow-hidden flex flex-col gap-10 p-5">
+              <Image
+                className="hero-art-image w-full h-auto mx-auto"
+                src="/products-1.avif"
+                alt="Product cards preview"
+                loading="eager"
+                width={600}
+                height={600}
+              />
+              <p className="text-3xl font-bold px-7 pb-8">
+                Sell products, collect payments <br></br>and make monetization simple
+              </p>
+            </div>
+          </div>
+
+          {/* Right Column */}
+          <div className="bg-[#2665D6] rounded-4xl overflow-hidden flex flex-col gap-22 px-5">
+            <Image
+              className=" mx-auto"
+              src="/group1597882005.avif"
+              alt="Profile and engagement preview"
+              loading="eager"
+              width={500}
+              height={500}
+            />
+            <p className="text-white text-3xl font-bold px-7 pb-8">
+              Grow, own and engage <br></br>your audience across all channels
+              </p>
           </div>
         </div>
       </section>
