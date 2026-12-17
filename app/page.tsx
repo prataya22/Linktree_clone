@@ -185,178 +185,254 @@ export default function Home() {
           </button>
         </div>
       </section>
-      <section className="w-full min-h-screen bg-[#f3f3f1] px-6 mt-30 overflow-hidden">
-        <h1 className="text-center text-4xl md:text-6xl font-extrabold text-gray-800 leading-tight">
-          The only link in bio trusted by 70M+
-          <span className="block text-blue-500">musicians</span>
-        </h1>
-        <div className="w-full overflow-hidden mt-10">
-          <div className="flex w-max animate-scroll items-center gap-4">
-            {/* First set */}
-            <Image
-              className="rounded-4xl"
-              src="/comedycentral.avif"
-              alt="Comedy Central"
-              loading="eager"
-              width={300}
-              height={300}
-            />
-            <Image
-              className="rounded-4xl"
-              src="/funkynutmeg.avif"
-              alt="Funky Nutmeg"
-              loading="eager"
-              width={300}
-              height={300}
-            />
-            <Image
-              className="rounded-4xl"
-              src="/hbo.avif"
-              alt="HBO"
-              loading="eager"
-              width={300}
-              height={300}
-            />
-            <Image
-              className="rounded-4xl"
-              src="/laclippers.avif"
-              alt="LA Clippers"
-              loading="eager"
-              width={300}
-              height={300}
-            />
-            <Image
-              className="rounded-4xl"
-              src="/pharrell.avif"
-              alt="Pharrell"
-              loading="eager"
-              width={300}
-              height={300}
-            />
-            <Image
-              className="rounded-4xl"
-              src="/selenagomez.avif"
-              alt="Selena Gomez"
-              loading="eager"
-              width={300}
-              height={300}
-            />
-            <Image
-              className="rounded-4xl"
-              src="/tonyhawk.avif"
-              alt="Tony Hawk"
-              loading="eager"
-              width={300}
-              height={300}
-            />
+      <section className="bg-[#f3f3f1] px-4 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <div className="mx-auto max-w-7xl">
+          <header className="mx-auto max-w-4xl text-center">
+            <h2 className="text-4xl font-extrabold leading-[1.05] tracking-tight text-gray-900 sm:text-5xl lg:text-7xl">
+              The only link in bio trusted by 70M+
+              <span className="mt-2 block text-blue-600">musicians</span>
+            </h2>
+          </header>
 
-            {/* Duplicate set */}
-            <Image
-              className="rounded-4xl"
-              src="/comedycentral.avif"
-              alt="Comedy Central"
-              loading="eager"
-              width={300}
-              height={300}
-            />
-            <Image
-              className="rounded-4xl"
-              src="/funkynutmeg.avif"
-              alt="Funky Nutmeg"
-              loading="eager"
-              width={300}
-              height={300}
-            />
-            <Image
-              className="rounded-4xl"
-              src="/hbo.avif"
-              alt="HBO"
-              loading="eager"
-              width={300}
-              height={300}
-            />
-            <Image
-              src="/laclippers.avif"
-              alt="LA Clippers"
-              loading="eager"
-              width={300}
-              height={300}
-            />
-            <Image
-              className="rounded-4xl"
-              src="/pharrell.avif"
-              alt="Pharrell"
-              loading="eager"
-              width={300}
-              height={300}
-            />
-            <Image
-              className="rounded-4xl"
-              src="/selenagomez.avif"
-              alt="Selena Gomez"
-              loading="eager"
-              width={300}
-              height={300}
-            />
-            <Image
-              className="rounded-4xl"
-              src="/tonyhawk.avif"
-              alt="Tony Hawk"
-              loading="eager"
-              width={300}
-              height={300}
-            />
-          </div>
-        </div>
-        <div className="hero-art grid grid-cols-1 mt-25 lg:grid-cols-2 gap-4 m-10">
-          {/* Left Column */}
-          <div className="flex flex-col gap-5">
-            {/* Pink Card */}
-            <div className="bg-[#e9c0e9] rounded-4xl overflow-hidden flex flex-col gap-20 p-5">
+          <div
+            className="mt-12"
+            aria-label="Creators and brands on Linktree"
+          >
+            <div
+              className="flex w-max animate-scroll items-center gap-4"
+              aria-hidden="true"
+            >
               <Image
-                className="hero-art-image w-full h-auto mx-auto"
-                src="/all-your-things-1.avif"
-                alt="Content sharing preview"
+                className="rounded-4xl"
+                src="/comedycentral.avif"
+                alt="Comedy Central"
                 loading="eager"
-                width={600}
-                height={600}
+                width={300}
+                height={300}
+              />
+              <Image
+                className="rounded-4xl"
+                src="/funkynutmeg.avif"
+                alt="Funky Nutmeg"
+                loading="eager"
+                width={300}
+                height={300}
+              />
+              <Image
+                className="rounded-4xl"
+                src="/hbo.avif"
+                alt="HBO"
+                loading="eager"
+                width={300}
+                height={300}
+              />
+              <Image
+                className="rounded-4xl"
+                src="/laclippers.avif"
+                alt="LA Clippers"
+                loading="eager"
+                width={300}
+                height={300}
+              />
+              <Image
+                className="rounded-4xl"
+                src="/pharrell.avif"
+                alt="Pharrell"
+                loading="eager"
+                width={300}
+                height={300}
+              />
+              <Image
+                className="rounded-4xl"
+                src="/selenagomez.avif"
+                alt="Selena Gomez"
+                loading="eager"
+                width={300}
+                height={300}
+              />
+              <Image
+                className="rounded-4xl"
+                src="/tonyhawk.avif"
+                alt="Tony Hawk"
+                loading="eager"
+                width={300}
+                height={300}
               />
 
-              <p className="text-3xl font-bold px-7 pb-8">
-                Share every type of <br></br>content in limitless ways
-              </p>
-            </div>
-
-            {/* Lime Card */}
-            <div className="bg-[#d2e823] rounded-4xl overflow-hidden flex flex-col gap-10 p-5">
+              {/* Repeat the images to keep the marquee seamless. */}
               <Image
-                className="hero-art-image w-full h-auto mx-auto"
-                src="/products-1.avif"
-                alt="Product cards preview"
+                className="rounded-4xl"
+                src="/comedycentral.avif"
+                alt="Comedy Central"
                 loading="eager"
-                width={600}
-                height={600}
+                width={300}
+                height={300}
               />
-              <p className="text-3xl font-bold px-7 pb-8">
-                Sell products, collect payments <br></br>and make monetization simple
-              </p>
+              <Image
+                className="rounded-4xl"
+                src="/funkynutmeg.avif"
+                alt="Funky Nutmeg"
+                loading="eager"
+                width={300}
+                height={300}
+              />
+              <Image
+                className="rounded-4xl"
+                src="/hbo.avif"
+                alt="HBO"
+                loading="eager"
+                width={300}
+                height={300}
+              />
+              <Image
+                src="/laclippers.avif"
+                alt="LA Clippers"
+                loading="eager"
+                width={300}
+                height={300}
+              />
+              <Image
+                className="rounded-4xl"
+                src="/pharrell.avif"
+                alt="Pharrell"
+                loading="eager"
+                width={300}
+                height={300}
+              />
+              <Image
+                className="rounded-4xl"
+                src="/selenagomez.avif"
+                alt="Selena Gomez"
+                loading="eager"
+                width={300}
+                height={300}
+              />
+              <Image
+                className="rounded-4xl"
+                src="/tonyhawk.avif"
+                alt="Tony Hawk"
+                loading="eager"
+                width={300}
+                height={300}
+              />
             </div>
           </div>
 
-          {/* Right Column */}
-          <div className="bg-[#2665D6] rounded-4xl overflow-hidden flex flex-col gap-22 px-5">
-            <Image
-              className=" mx-auto"
-              src="/group1597882005.avif"
-              alt="Profile and engagement preview"
-              loading="eager"
-              width={500}
-              height={500}
-            />
-            <p className="text-white text-3xl font-bold px-7 pb-8">
-              Grow, own and engage <br></br>your audience across all channels
+          <div className="mt-16 grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div className="flex flex-col gap-5">
+              <article className="flex flex-col overflow-hidden rounded-4xl bg-[#e9c0e9] p-5 sm:p-8">
+                <Image
+                  className="mx-auto h-auto w-full rounded-2xl object-cover"
+                  src="/all-your-things-1.avif"
+                  alt="Content sharing preview"
+                  width={600}
+                  height={600}
+                />
+                <p className="px-2 pb-2 pt-8 text-2xl font-bold leading-tight sm:px-3 sm:text-3xl">
+                  Share every type of content in limitless ways
+                </p>
+              </article>
+
+              <article className="flex flex-col overflow-hidden rounded-4xl bg-[#d2e823] p-5 sm:p-8">
+                <Image
+                  className="mx-auto h-auto w-full rounded-2xl object-cover"
+                  src="/products-1.avif"
+                  alt="Product cards preview"
+                  width={600}
+                  height={600}
+                />
+                <p className="px-2 pb-2 pt-8 text-2xl font-bold leading-tight sm:px-3 sm:text-3xl">
+                  Sell products, collect payments and make monetization simple
+                </p>
+              </article>
+            </div>
+
+            <article className="flex flex-col overflow-hidden rounded-4xl bg-[#061492] p-5 sm:p-8">
+              <Image
+                className="mx-auto mt-2 rounded-2xl object-contain"
+                src="/group1597882005.avif"
+                alt="Profile and engagement preview"
+                width={400}
+                height={400}
+              />
+              <p className="px-2 mt-24 text-2xl font-bold leading-tight text-white sm:px-3 sm:text-3xl">
+                Grow, own and engage your audience across all channels
               </p>
+            </article>
           </div>
+
+          <div className="mx-auto mt-20 max-w-3xl text-center sm:mt-28">
+            <h3 className="text-3xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-5xl">
+              The fast, friendly and powerful link in bio tool.
+            </h3>
+            <button
+              onClick={() => createTree()}
+              className="mt-8 inline-flex min-h-14 items-center justify-center rounded-full bg-[#d2e823] px-8 text-lg font-semibold text-[#183c12] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#254F1A]"
+            >
+              Explore all plans
+            </button>
+          </div>
+          <h3 className="text-center text-3xl font-extrabold tracking-tight mt-35 text-gray-900 sm:text-5xl">
+            As featured in
+          </h3>
+          <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-6">
+            <div className="flex h-20 items-center justify-center rounded-4xl bg-white px-6 sm:col-span-2">
+              <Image
+                src="/forbes.avif"
+                alt="Forbes"
+                width={120}
+                height={50}
+                className="object-contain"
+              />
+            </div>
+
+            <div className="flex h-20 items-center justify-center rounded-4xl bg-white px-6 sm:col-span-2">
+              <Image
+                src="/fortune.avif"
+                alt="Fortune"
+                width={120}
+                height={50}
+                className="object-contain"
+              />
+            </div>
+
+            <div className="flex h-20 items-center justify-center rounded-4xl bg-white px-6 sm:col-span-2">
+              <Image
+                src="/insider.avif"
+                alt="Insider"
+                width={120}
+                height={50}
+                className="object-contain"
+              />
+            </div>
+
+            <div className="flex h-20 items-center justify-center rounded-4xl bg-white px-6 sm:col-start-2 sm:col-span-2">
+              <Image
+                src="/mashable.avif"
+                alt="Mashable"
+                width={120}
+                height={50}
+                className="object-contain"
+              />
+            </div>
+
+            <div className="flex h-20 items-center justify-center rounded-4xl bg-white px-6 sm:col-start-4 sm:col-span-2">
+              <Image
+                src="/techcrunch.avif"
+                alt="TechCrunch"
+                width={120}
+                height={50}
+                className="object-contain"
+              />
+            </div>
+          </div>
+          <Image
+            className="mx-auto mt-16 h-auto w-full max-w-3xl rounded-4xl object-cover sm:mt-20"
+            src="/riley-lemon.avif"
+            alt="Riley Lemon"
+            width={700}
+            height={700}
+          />
         </div>
       </section>
     </main>
