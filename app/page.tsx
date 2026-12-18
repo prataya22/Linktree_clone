@@ -100,7 +100,7 @@ export default function Home() {
         </div>
       </section>
       <section
-        className={`feature-section feature-blue bg-[#2665D6] grid ${Anybody.className}`}
+        className={`feature-section bg-[#2665D6] grid ${Anybody.className}`}
       >
         <div className="hero-art flex items-center justify-centre flex-col -mt-32 gap-7">
           <Image
@@ -129,7 +129,7 @@ export default function Home() {
           </button>
         </div>
       </section>
-      <section className="feature-section feature-burgundy bg-[#780016] grid">
+      <section className="feature-section bg-[#780016] grid">
         <div className="feature-content flex justify-center flex-col">
           <p className="feature-title text-[#e9c0e9] font-bold">
             Share your Linktree anywhere you like!
@@ -157,7 +157,7 @@ export default function Home() {
           />
         </div>
       </section>
-      <section className="feature-section feature-green bg-[#e8efd6] grid">
+      <section className="feature-section bg-[#e8efd6] grid">
         <div className="hero-art flex items-center justify-centre flex-col gap-7">
           <Image
             className="hero-art-image rounded-4xl"
@@ -194,10 +194,7 @@ export default function Home() {
             </h2>
           </header>
 
-          <div
-            className="mt-12"
-            aria-label="Creators and brands on Linktree"
-          >
+          <div className="mt-12" aria-label="Creators and brands on Linktree">
             <div
               className="flex w-max animate-scroll items-center gap-4"
               aria-hidden="true"
@@ -433,6 +430,198 @@ export default function Home() {
             width={700}
             height={700}
           />
+          <p className="text-center mt-20 text-6xl font-bold">
+            “Linktree simplifies the <br></br>process for creators to share
+            <br></br> multiple parts of themselves <br></br>in one inclusive
+            link.”
+          </p>
+          <p className="text-center mt-10 text-xl text-gray-500 font-bold">
+            Riley Lemon,
+          </p>
+          <p className="text-center text-xl text-gray-500 font-bold">
+            Youtuber, Content Creator
+          </p>
+          <div className="flex justify-center items-center gap-4 mt-15">
+            <button
+              type="button"
+              aria-label="Previous testimonial"
+              className="inline-flex size-12 items-center justify-center rounded-xl cursor-pointer border hover:-translate-y-px hover:opacity-80"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                className="size-5 rotate-180"
+              >
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              aria-label="Next testimonial"
+              className="inline-flex size-12 items-center justify-center rounded-xl cursor-pointer border hover:-translate-y-px hover:opacity-80"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                className="size-5"
+              >
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section className="bg-[#780016] mx-auto p-40">
+        <p className="text-center font-extrabold text-[#e9c0e9] text-6xl">
+          Questions? Answered
+        </p>
+        <div className="flex flex-col items-center justify-center mt-10">
+          <div className="flex bg-[#52000f] items-center justify-between gap-4 rounded-4xl px-10 py-4 m-3 cursor-pointer text-[#e9c0e9] w-250 h-30">
+            <span className="text-xl font-bold hover:text-[#d4b0d4]">
+              Is Linktree the original link in bio tool?
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              className="size-6 shrink-0 transition-transform duration-200 group-data-expanded:rotate-180 motion-reduce:transition-none"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div className="flex bg-[#52000f] items-center justify-between gap-4 rounded-4xl px-10 py-4 m-3 cursor-pointer text-[#e9c0e9] w-250 h-30 hover:">
+            <span className="text-xl font-bold hover:text-[#d4b0d4]">
+              Can you get paid and sell things from a Linktree?
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              className="size-6 shrink-0 transition-transform duration-200 group-data-expanded:rotate-180 motion-reduce:transition-none"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div className="flex bg-[#52000f] items-center justify-between gap-4 rounded-4xl px-10 py-4 m-3 cursor-pointer text-[#e9c0e9] w-250 h-30">
+            <span className="text-xl font-bold hover:text-[#d4b0d4]">
+              Is Linktree safe to use on all of my social media profiles?
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              className="size-6 shrink-0 transition-transform duration-200 group-data-expanded:rotate-180 motion-reduce:transition-none"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div className="flex bg-[#52000f] items-center justify-between gap-4 rounded-4xl px-10 py-4 m-3 cursor-pointer text-[#e9c0e9] w-250 h-30">
+            <span className="text-xl font-bold hover:text-[#d4b0d4]">
+              What makes Linktree better than the other link in bio options?
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              className="size-6 shrink-0 transition-transform duration-200 group-data-expanded:rotate-180 motion-reduce:transition-none"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div className="flex bg-[#52000f] items-center justify-between gap-4 rounded-4xl px-10 py-4 m-3 cursor-pointer text-[#e9c0e9] w-250 h-30">
+            <span className="text-xl font-bold hover:text-[#d4b0d4]">
+              How can I drive more traffic to and through my Linktree?
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              className="size-6 shrink-0 transition-transform duration-200 group-data-expanded:rotate-180 motion-reduce:transition-none"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div className="flex bg-[#52000f] items-center justify-between gap-4 rounded-4xl px-10 py-4 m-3 cursor-pointer text-[#e9c0e9] w-250 h-30">
+            <span className="text-xl font-bold hover:text-[#d4b0d4]">
+              How many links should I have on my Linktree?
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              className="size-6 shrink-0 transition-transform duration-200 group-data-expanded:rotate-180 motion-reduce:transition-none"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div className="flex bg-[#52000f] items-center justify-between gap-4 rounded-4xl px-10 py-4 m-3 cursor-pointer text-[#e9c0e9] w-250 h-30">
+            <span className="text-xl font-bold hover:text-[#d4b0d4]">
+              Do I need a website to use Linktree?
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              className="size-6 shrink-0 transition-transform duration-200 group-data-expanded:rotate-180 motion-reduce:transition-none"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div className="flex bg-[#52000f] items-center justify-between gap-4 rounded-4xl px-10 py-4 m-3 cursor-pointer text-[#e9c0e9] w-250 h-30">
+            <span className="text-xl font-bold hover:text-[#d4b0d4]">
+              Where can I download the app?
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              className="size-6 shrink-0 transition-transform duration-200 group-data-expanded:rotate-180 motion-reduce:transition-none"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
         </div>
       </section>
     </main>
