@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Linktree Clone
+
+A responsive landing page clone of [Linktree](https://linktr.ee) built with **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS v4**.
+
+## Features
+
+- **Floating Responsive Navbar** — Sticky pill header with brand wordmark, desktop navigation links, Log in / Sign up actions, and a zero-JS mobile/tablet menu drawer (`<details>` / `<summary>`).
+- **Hero Section** — Bold Linktree-style hero with a username claim form (`linktr.ee/yourname`) that submits to `/generate?handle=...` and stacked preview illustrations.
+- **Feature Showcase** — Full-width color-blocked sections highlighting customization, sharing, and audience analytics with consistent fixed desktop heights (`lg:h-200`) and fluid mobile layouts.
+- **Creator Marquee** — Seamless, full-viewport-width infinite horizontal marquee showcasing creator and brand cards (GPU-accelerated CSS animation).
+- **Bento Grid & Social Proof** — Responsive 3-card feature bento grid, *As featured in* press logo grid, and a creator testimonial block.
+- **Interactive FAQ Accordion** — 8 questions built with accessible, zero-JS native HTML `<details>` and `<summary>` elements with rotating chevron indicators.
+- **Custom Footer** — Deep purple CTA section with decorative SVG artwork, a 4-column link card (Company, Community, Support, Trust & Legal), App Store / Google Play badges, social icon buttons, and the Acknowledgement of Country.
+- **Local Fonts** — Bundled `LinkSans`, `Poppins ExtraBold`, and `Anybody` variable fonts loaded via `next/font/local`.
+- **Custom SVG Favicon** — Branded icon served automatically via the Next.js App Router (`app/icon.svg`).
+
+## Tech Stack
+
+- [Next.js 16](https://nextjs.org/) (App Router, Turbopack)
+- [React 19](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/turbopack`)
+- ESLint 10 (`eslint-config-next`)
+
+## Project Structure
+
+```text
+Linktree_clone/
+├── app/
+│   ├── fonts/          # Local font files (LinkSans, Poppins, Anybody)
+│   ├── login/          # Placeholder login route
+│   ├── globals.css     # Tailwind import, font CSS variables, marquee animation
+│   ├── icon.svg        # App favicon (auto-injected by Next.js)
+│   ├── layout.tsx      # Root layout, metadata, local font setup, Navbar
+│   └── page.tsx        # Homepage (Server Component)
+├── components/
+│   ├── Footer.tsx      # Footer Server Component
+│   └── Navbar.tsx      # Floating Navbar Client Component
+└── public/             # Images, creator cards, press logos, and SVG illustrations
+```
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies:**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Start the development server:**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   ```bash
+   npm run dev
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+## Available Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local Next.js development server |
+| `npm run build` | Build the application for production |
+| `npm run start` | Start the production server |
+| `npm run lint` | Run ESLint across the project |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Current Status
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project currently focuses on the homepage UI and responsive layout. Linked routes such as `/generate`, `/signup`, and `/login` (`app/login/page.tsx` is currently empty) are not yet implemented.
