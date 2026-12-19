@@ -1,53 +1,46 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import localFont from "next/font/local";
 import Navbar from "@/components/Navbar";
-import localFont from "next/font/local";  
+import Footer from "@/components/Footer";
+import "./globals.css";
 
 const linksans = localFont({
-  src: [
-    {
-      path: "./fonts/LinkSans-LinkSansVF.woff2",
-      weight: "400",
-      style: "normal",
-    },
-  ],
+  src: "./fonts/LinkSans-LinkSansVF.woff2",
+  variable: "--font-linksans",
+  display: "swap",
 });
 
 const poppins = localFont({
-  src: [
-    {
-      path: "./fonts/Poppins-ExtraBold.ttf",
-      weight: "400",
-      style: "normal",
-    },
-  ],
+  src: "./fonts/Poppins-ExtraBold.ttf",
+  weight: "800",
+  style: "normal",
+  variable: "--font-poppins",
+  display: "swap",
 });
 
-const Anybody = localFont({
-  src: [
-    {
-      path: "./fonts/Anybody-VariableFont_wdthwght.woff2",
-      weight: "400",
-      style: "normal",
-    },
-  ],
+const anybody = localFont({
+  src: "./fonts/Anybody-VariableFont_wdthwght.woff2",
+  variable: "--font-anybody-face",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Link in bio tool: Everything you are, in one simple link | Linktree",
-  description:"Join 70M+ creators and sell, share & curate everything you do online. One bio link—your Linktree—brings it all together for your audience.",
+  description:
+    "Join 70M+ creators and sell, share & curate everything you do online. One bio link—your Linktree—brings it all together for your audience.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${Anybody.className} ${linksans.className} ${poppins.className} h-full antialiased`}
+      className={`${linksans.variable} ${poppins.variable} ${anybody.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col ">
+      <body className="flex min-h-full flex-col overflow-x-hidden font-sans text-[#1e2330]">
         <Navbar />
         {children}
-        </body>
+        <Footer />
+      </body>
     </html>
   );
 }
