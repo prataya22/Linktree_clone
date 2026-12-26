@@ -13,7 +13,7 @@ const NAV_LINKS = [
 
 const Navbar = () => {
   const pathname = usePathname();
-  const showNavbar = ["/", "/generate"].includes(pathname);
+  const showNavbar = pathname === "/";
 
   if (!showNavbar) return null;
 
@@ -58,7 +58,7 @@ const Navbar = () => {
             Log in
           </Link>
           <Link
-            href="/signup"
+            href="/generate"
             className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-gray-900 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-gray-800 sm:px-6 sm:py-3.5 sm:text-base"
           >
             Sign up free

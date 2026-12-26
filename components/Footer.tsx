@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const FOOTER_COLUMNS = [
   {
@@ -78,6 +81,9 @@ const SOCIAL_LINKS = [
 ];
 
 export default function Footer() {
+  const pathname = usePathname();
+  if (["/generate", "/login"].includes(pathname)) return null;
+
   return (
     <footer className="relative overflow-hidden bg-[#502274] px-4 pb-12 pt-20 text-[#1e2330] sm:px-8 sm:pt-28 lg:px-16 lg:pb-16 lg:pt-36">
       <Image
@@ -167,7 +173,7 @@ export default function Footer() {
                 Log in
               </Link>
               <Link
-                href="/signup"
+                href="/generate"
                 className="inline-flex h-13 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-[#d2e823] px-7 text-[0.95rem] font-semibold text-[#1e2330] transition hover:-translate-y-px hover:bg-[#c5db17] sm:flex-none"
               >
                 Get started for free
