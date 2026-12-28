@@ -29,8 +29,7 @@ const FEATURED_LOGOS = [
 
 export default function Home() {
   return (
-    <>
-      <main>
+    <main>
         {/* Hero */}
         <section className="overflow-hidden bg-[#d2e823] px-4 pb-12 pt-24 sm:px-8 sm:pb-16 sm:pt-32 lg:h-200 lg:px-[5vw] lg:pb-0 lg:pt-34">
           <div className="mx-auto grid w-full max-w-352 grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-14">
@@ -49,21 +48,26 @@ export default function Home() {
                 method="get"
                 className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center"
               >
-                <input
-                  id="username-header"
-                  name="handle"
-                  type="text"
-                  aria-label="Claim your Linktree username"
-                  placeholder="linktr.ee/yourname"
-                  required
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  autoComplete="off"
-                  inputMode="text"
-                  enterKeyHint="go"
-                  className="h-14 w-full min-w-0 flex-1 rounded-xl border-2 border-transparent bg-white px-5 text-base font-medium text-[#1e2330] placeholder:text-[#676b5f] focus:border-[#254F1A] focus:outline-none sm:h-15 sm:max-w-sm"
-                />
+                <div className="flex h-13 items-center rounded-xl border-2 border-transparent bg-[#f6f7f5] transition focus-within:border-[#1e2330] focus-within:bg-white">
+                  <span className="shrink-0 select-none pl-5 text-sm font-semibold text-[#676b5f] sm:text-base">
+                    linktr.ee/
+                  </span>
+                  <input
+                    id="username-header"
+                    name="handle"
+                    type="text"
+                    aria-label="Claim your Linktree username"
+                    placeholder="yourname"
+                    required
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    autoComplete="off"
+                    inputMode="text"
+                    enterKeyHint="go"
+                    className="h-full w-full min-w-0 bg-transparent text-sm font-medium text-[#1e2330] placeholder:text-[#9a9d94] focus:outline-none sm:text-base"
+                  />
+                </div>
                 <button
                   type="submit"
                   className="h-14 shrink-0 cursor-pointer whitespace-nowrap rounded-full bg-[#254F1A] px-6 text-base font-semibold text-slate-50 transition hover:-translate-y-px hover:bg-[#1c3d13] sm:h-15 sm:px-7 sm:text-lg"
@@ -192,7 +196,7 @@ export default function Home() {
         <section className="overflow-hidden bg-[#f3f3f1] py-16 sm:py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
             <header className="mx-auto max-w-4xl text-center">
-              <h2 className="text-balance font-display text-3xl font-extrabold leading-[1.06] tracking-tight text-gray-900 sm:text-5xl lg:text-5xl">
+              <h2 className="text-balance font-display text-3xl font-extrabold leading-[1.06] tracking-tight text-gray-900 sm:text-5xl">
                 The only link in bio trusted by 70M+
                 <span className="mt-2 block text-blue-600">musicians</span>
               </h2>
@@ -211,8 +215,8 @@ export default function Home() {
                     className="h-auto w-full shrink-0 rounded-3xl sm:w-64 sm:rounded-4xl lg:w-100"
                     src={card.src}
                     alt={card.alt}
-                    width={300}
-                    height={300}
+                    width={400}
+                    height={400}
                   />
                 ))}
               </div>
@@ -226,8 +230,8 @@ export default function Home() {
                     className="h-auto w-full shrink-0 rounded-3xl sm:w-64 sm:rounded-4xl lg:w-100"
                     src={card.src}
                     alt=""
-                    width={300}
-                    height={300}
+                    width={400}
+                    height={400}
                   />
                 ))}
               </div>
@@ -370,7 +374,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-      </main>
-    </>
+    </main>
   );
 }

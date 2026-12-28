@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ToastProvider from "@/components/ToastProvider";
 import "./globals.css";
 
 const linksans = localFont({
@@ -37,9 +39,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${linksans.variable} ${poppins.variable} ${anybody.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col overflow-x-hidden font-sans text-[#1e2330]">
-        <Navbar />
+        <Suspense fallback={null}>
+          <Navbar />
+        </Suspense>
         {children}
-        <Footer />
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
+        <ToastProvider />
       </body>
     </html>
   );

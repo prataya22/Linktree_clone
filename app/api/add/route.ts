@@ -1,4 +1,13 @@
+import { createEditToken, setEditCookie } from "@/lib/auth";
 import clientPromise from "@/lib/mongodb";
+import { hashPassword } from "@/lib/password";
+import {
+  isValidEmail,
+  isValidHandle,
+  MAX_PASSWORD_LENGTH,
+  MIN_PASSWORD_LENGTH,
+  normalizeHandleInput,
+} from "@/lib/validation";
 import type { MongoClient } from "mongodb";
 import { NextResponse } from "next/server";
 
@@ -14,23 +23,16 @@ export async function POST(request: Request) {
     }
 
     const payload = body as Record<string, unknown>;
-
     const handle =
-      typeof payload.handle === "string"
-        ? payload.handle
-            .trim()
-            .toLowerCase()
-            .replace(/^https?:\/\//, "")
-            .replace(/^linktr\.ee\//, "")
-            .replace(/^@/, "")
-        : "";
+      typeof payload.handle === "string" ? normalizeHandleInput(payload.handle) : "";
 
-    if (!handle || !/^[a-z0-9._-]{3,30}$/.test(handle)) {
+    if (!isValidHandle(handle)) {
       return NextResponse.json(
         {
           success: false,
           error: true,
-          message: "Please provide a valid handle (3-30 characters: letters, numbers, ., _, -).",
+          message:
+            "Please provide a valid handle (3-30 characters: letters, numbers, ., _, -).",
           result: null,
         },
         { status: 400 }
@@ -39,7 +41,7 @@ export async function POST(request: Request) {
 
     const email =
       typeof payload.email === "string" ? payload.email.trim().toLowerCase() : "";
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!isValidEmail(email)) {
       return NextResponse.json(
         {
           success: false,
@@ -53,13 +55,14 @@ export async function POST(request: Request) {
 
     if (
       typeof payload.password !== "string" ||
-      payload.password.length < 8
+      payload.password.length < MIN_PASSWORD_LENGTH ||
+      payload.password.length > MAX_PASSWORD_LENGTH
     ) {
       return NextResponse.json(
         {
           success: false,
           error: true,
-          message: "Password must be at least 8 characters.",
+          message: `Password must be at least ${MIN_PASSWORD_LENGTH} characters.`,
           result: null,
         },
         { status: 400 }
@@ -67,37 +70,47 @@ export async function POST(request: Request) {
     }
 
     const client: MongoClient = await clientPromise;
-    const db = client.db("linktree");
-    const collection = db.collection("links");
+    const collection = client.db("linktree").collection("links");
 
-    const existing = await collection.findOne({ handle });
+    const existing = await collection.findOne<{ handle?: string; email?: string }>(
+      { $or: [{ handle }, { email }] },
+      { projection: { handle: 1, email: 1 } }
+    );
     if (existing) {
+      const message =
+        existing.handle === handle
+          ? "This Linktree handle already exists!"
+          : "An account with this email already exists.";
       return NextResponse.json(
-        {
-          success: false,
-          error: true,
-          message: "This Linktree handle already exists!",
-          result: null,
-        },
+        { success: false, error: true, message, result: null },
         { status: 409 }
       );
     }
 
+    const { salt, hash } = hashPassword(payload.password);
+    const { token, tokenHash } = createEditToken();
+
     const result = await collection.insertOne({
       handle,
       email,
+      passwordSalt: salt,
+      passwordHash: hash,
+      links: [],
+      editTokenHash: tokenHash,
       createdAt: new Date(),
     });
 
-    return NextResponse.json(
+    const response = NextResponse.json(
       {
         success: true,
         error: false,
-        message: "Your Linktree has been generated!",
+        message: "Your handle has been reserved!",
         result,
       },
       { status: 201 }
     );
+    setEditCookie(response, handle, token);
+    return response;
   } catch (err) {
     console.error("POST /api/add error:", err);
     return NextResponse.json(
