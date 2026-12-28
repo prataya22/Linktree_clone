@@ -12,7 +12,9 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
   try {
-    const handle = request.nextUrl.searchParams.get("handle") ?? "";
+    const handle = (request.nextUrl.searchParams.get("handle") ?? "")
+      .trim()
+      .toLowerCase();
     if (!isValidHandle(handle)) {
       return NextResponse.json(
         { message: "Please provide a valid handle." },
@@ -73,7 +75,10 @@ export async function POST(request: NextRequest) {
     }
 
     const payload = body as Record<string, unknown>;
-    const handle = typeof payload.handle === "string" ? payload.handle.trim() : "";
+    const handle =
+      typeof payload.handle === "string"
+        ? payload.handle.trim().toLowerCase()
+        : "";
 
     if (!isValidHandle(handle)) {
       return NextResponse.json(
@@ -152,6 +157,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       message: "Your Linktree links have been saved.",
+      handle,
+      links,
     });
   } catch (err) {
     console.error("POST /api/links error:", err);

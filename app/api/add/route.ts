@@ -62,7 +62,7 @@ export async function POST(request: Request) {
         {
           success: false,
           error: true,
-          message: `Password must be at least ${MIN_PASSWORD_LENGTH} characters.`,
+          message: `Password must be between ${MIN_PASSWORD_LENGTH} and ${MAX_PASSWORD_LENGTH} characters.`,
           result: null,
         },
         { status: 400 }
@@ -105,6 +105,8 @@ export async function POST(request: Request) {
         success: true,
         error: false,
         message: "Your handle has been reserved!",
+        handle,
+        email,
         result,
       },
       { status: 201 }
@@ -112,6 +114,22 @@ export async function POST(request: Request) {
     setEditCookie(response, handle, token);
     return response;
   } catch (err) {
+    if (
+      err !== null &&
+      typeof err === "object" &&
+      "code" in err &&
+      err.code === 11000
+    ) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: true,
+          message: "An account with this handle or email already exists.",
+          result: null,
+        },
+        { status: 409 }
+      );
+    }
     console.error("POST /api/add error:", err);
     return NextResponse.json(
       {

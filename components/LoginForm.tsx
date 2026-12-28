@@ -52,7 +52,7 @@ export default function LoginForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ identifier, password }),
       });
-      const body: unknown = await response.json();
+      const body: unknown = await response.json().catch(() => null);
       const message =
         body !== null &&
         typeof body === "object" &&

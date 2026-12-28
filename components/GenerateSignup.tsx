@@ -41,6 +41,42 @@ function isAccountLink(value: unknown): value is AccountLink {
   );
 }
 
+function getLinkValidationError(links: AccountLink[]): string {
+  if (links.length < 1 || links.length > MAX_LINKS) {
+    return `Add between 1 and ${MAX_LINKS} account links.`;
+  }
+
+  for (let i = 0; i < links.length; i++) {
+    const label = `Link ${i + 1}`;
+    const title = links[i].title.trim();
+    const rawUrl = links[i].url.trim();
+
+    if (!title) {
+      return `${label} needs a title.`;
+    }
+    if (title.length > MAX_LINK_TITLE_LENGTH) {
+      return `${label} title must be ${MAX_LINK_TITLE_LENGTH} characters or fewer.`;
+    }
+    if (!rawUrl) {
+      return `${label} needs a URL starting with http:// or https://.`;
+    }
+    if (!isValidAccountLink(links[i])) {
+      return `${label} needs a valid http:// or https:// URL.`;
+    }
+  }
+
+  return "";
+}
+
+function getResponseMessage(body: unknown): string {
+  return body !== null &&
+    typeof body === "object" &&
+    "message" in body &&
+    typeof body.message === "string"
+    ? body.message
+    : "";
+}
+
 export default function GenerateSignup() {
   const navigation = useRouter();
   const searchParams = useSearchParams();
@@ -114,15 +150,11 @@ function GenerateSignupFlow({
           `/api/links?handle=${encodeURIComponent(initialHandle)}`,
           { cache: "no-store" }
         );
-        const body: unknown = await response.json();
+        const body: unknown = await response.json().catch(() => null);
         if (!response.ok) {
           const message =
-            body !== null &&
-            typeof body === "object" &&
-            "message" in body &&
-            typeof body.message === "string"
-              ? body.message
-              : "Unable to load your links. Please log in again.";
+            getResponseMessage(body) ||
+            "Unable to load your links. Please log in again.";
           if (!cancelled) {
             setError(message);
             toast.error(message);
@@ -168,6 +200,7 @@ function GenerateSignupFlow({
 
     if (!isHandleValid) {
       setHasInteractedWithHandle(true);
+      setError("");
       const msg =
         "Username must be between 3 and 30 characters (letters, numbers, ., _, -).";
       toast.error(msg);
@@ -189,26 +222,41 @@ function GenerateSignupFlow({
     setError("");
     setIsSubmitting(true);
 
+    const normalizedEmail = email.trim().toLowerCase();
+
     try {
       const response = await fetch("/api/add", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ handle, email, password }),
+        body: JSON.stringify({ handle, email: normalizedEmail, password }),
       });
-      const responseBody: unknown = await response.json();
-      const message =
-        responseBody !== null &&
-        typeof responseBody === "object" &&
-        "message" in responseBody &&
-        typeof responseBody.message === "string"
-          ? responseBody.message
-          : "";
+      const responseBody: unknown = await response.json().catch(() => null);
+      const message = getResponseMessage(responseBody);
 
       if (!response.ok) {
         const errorMsg = message || "Unable to create your Linktree. Please try again.";
         setError(errorMsg);
         toast.error(errorMsg);
         return;
+      }
+
+      if (
+        responseBody !== null &&
+        typeof responseBody === "object" &&
+        "handle" in responseBody &&
+        typeof responseBody.handle === "string"
+      ) {
+        setHandle(responseBody.handle);
+      }
+      if (
+        responseBody !== null &&
+        typeof responseBody === "object" &&
+        "email" in responseBody &&
+        typeof responseBody.email === "string"
+      ) {
+        setEmail(responseBody.email);
+      } else {
+        setEmail(normalizedEmail);
       }
 
       toast.success(message || "Account created! Add your links below.");
@@ -228,10 +276,10 @@ function GenerateSignupFlow({
     e.preventDefault();
     if (isSavingLinks) return;
 
-    if (!canSaveLinks) {
-      const msg = "Add a title and a valid http or https URL for each link.";
-      setError(msg);
-      toast.error(msg);
+    const linkValidationError = getLinkValidationError(links);
+    if (linkValidationError) {
+      setError(linkValidationError);
+      toast.error(linkValidationError);
       return;
     }
 
@@ -244,20 +292,26 @@ function GenerateSignupFlow({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ handle, links }),
       });
-      const responseBody: unknown = await response.json();
-      const message =
-        responseBody !== null &&
-        typeof responseBody === "object" &&
-        "message" in responseBody &&
-        typeof responseBody.message === "string"
-          ? responseBody.message
-          : "";
+      const responseBody: unknown = await response.json().catch(() => null);
+      const message = getResponseMessage(responseBody);
 
       if (!response.ok) {
         const errorMsg = message || "Unable to save your links. Please try again.";
         setError(errorMsg);
         toast.error(errorMsg);
         return;
+      }
+
+      if (
+        responseBody !== null &&
+        typeof responseBody === "object" &&
+        "links" in responseBody &&
+        Array.isArray(responseBody.links)
+      ) {
+        const savedLinks = responseBody.links.filter(isAccountLink);
+        if (savedLinks.length) {
+          setLinks(savedLinks);
+        }
       }
 
       toast.success(message || "Your Linktree links have been saved!");
@@ -358,6 +412,7 @@ function GenerateSignupFlow({
                                   (_, linkIndex) => linkIndex !== index
                                 )
                               );
+                              if (error) setError("");
                               toast.info("Link removed.");
                             }}
                             className="cursor-pointer text-sm font-medium text-[#676b5f] underline underline-offset-2 hover:text-[#1e2330]"
@@ -369,15 +424,16 @@ function GenerateSignupFlow({
                       <input
                         aria-label={`Link ${index + 1} title`}
                         value={link.title}
-                        onChange={(event) =>
+                        onChange={(event) => {
                           setLinks((current) =>
                             current.map((item, linkIndex) =>
                               linkIndex === index
                                 ? { ...item, title: event.target.value }
                                 : item
                             )
-                          )
-                        }
+                          );
+                          if (error) setError("");
+                        }}
                         maxLength={MAX_LINK_TITLE_LENGTH}
                         placeholder="Account name (e.g. Instagram)"
                         className="h-12 w-full rounded-xl border-2 border-transparent bg-white px-4 text-sm font-medium text-[#1e2330] placeholder:text-[#676b5f] transition focus:border-[#1e2330] focus:outline-none"
@@ -386,15 +442,16 @@ function GenerateSignupFlow({
                         aria-label={`Link ${index + 1} URL`}
                         type="url"
                         value={link.url}
-                        onChange={(event) =>
+                        onChange={(event) => {
                           setLinks((current) =>
                             current.map((item, linkIndex) =>
                               linkIndex === index
                                 ? { ...item, url: event.target.value }
                                 : item
                             )
-                          )
-                        }
+                          );
+                          if (error) setError("");
+                        }}
                         placeholder="https://..."
                         className="h-12 w-full rounded-xl border-2 border-transparent bg-white px-4 text-sm font-medium text-[#1e2330] placeholder:text-[#676b5f] transition focus:border-[#1e2330] focus:outline-none"
                       />
@@ -409,6 +466,7 @@ function GenerateSignupFlow({
                           ...current,
                           { title: "", url: "" },
                         ]);
+                        if (error) setError("");
                         toast.info("Added a new link field.");
                       }}
                       className="h-12 cursor-pointer rounded-xl border border-dashed border-[#b9bcb2] text-sm font-semibold text-[#1e2330] transition hover:bg-[#f6f7f5]"
@@ -451,6 +509,30 @@ function GenerateSignupFlow({
               >
                 linktr.ee/{handle}
               </Link>
+              <div className="mt-5 w-full rounded-2xl border border-[#e0e2d9] bg-[#f6f7f5] p-4 text-left">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#676b5f]">
+                  Saved profile details
+                </p>
+                <p className="mt-2 text-sm text-[#1e2330]">
+                  <span className="font-semibold">Handle:</span> @{handle}
+                </p>
+                {email && (
+                  <p className="mt-1 text-sm text-[#1e2330]">
+                    <span className="font-semibold">Email:</span> {email}
+                  </p>
+                )}
+                <ul className="mt-3 flex flex-col gap-2">
+                  {links.map((link, index) => (
+                    <li
+                      key={`${link.url}-${index}`}
+                      className="rounded-xl bg-white px-3 py-2 text-sm"
+                    >
+                      <p className="font-semibold text-[#1e2330]">{link.title}</p>
+                      <p className="truncate text-xs text-[#676b5f]">{link.url}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
               <button
                 type="button"
                 onClick={() => {
